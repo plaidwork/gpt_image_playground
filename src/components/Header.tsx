@@ -355,7 +355,7 @@ export default function Header() {
                 {...clientTooltip.handlers}
               >
                 <a
-                  href={`${RELEASES_PAGE_URL}/latest`}
+                  href="#"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => dismissAllTooltips()}
