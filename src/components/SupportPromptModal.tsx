@@ -65,17 +65,17 @@ export default function SupportPromptModal() {
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
-            href="https://www.ifdian.net/a/cooksleep"
+            href="https://ifdian.net/a/labtime"
             target="_blank"
             rel="noopener noreferrer"
             onClick={dismissSupportPrompt}
             className="flex w-full sm:w-auto flex-1 items-center justify-center gap-2 rounded-2xl bg-[#946ce6] px-5 py-3.5 text-[15px] font-semibold text-white transition-all hover:bg-[#8358dc] active:scale-[0.98] dark:bg-[#946ce6] dark:hover:bg-[#a885ee]"
           >
             <HeartIcon filled className="h-4 w-4" />
-            赞助作者
+            赞助开发
           </a>
           <a
-            href="https://github.com/CookSleep/gpt_image_playground/issues"
+            href="https://support.qq.com/products/595588"
             target="_blank"
             rel="noopener noreferrer"
             onClick={dismissSupportPrompt}
