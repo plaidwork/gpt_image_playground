@@ -196,22 +196,22 @@ export default function Header() {
                 <>
                   <span className="min-w-0 truncate text-[17px] font-bold tracking-tight text-fg sm:hidden">{favoriteCollectionTitle}</span>
                   <a
-                    href="https://github.com/CookSleep/gpt_image_playground"
+                    href="#"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hidden text-lg font-bold tracking-tight text-fg transition-colors hover:text-fg-secondary sm:inline"
                   >
-                    GPT Image Playground
+                    🎨AGI Image
                   </a>
                 </>
               ) : (
                 <a
-                  href="https://github.com/CookSleep/gpt_image_playground"
+                  href="#"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[17px] sm:text-lg font-bold tracking-tight text-fg hover:text-fg-secondary transition-colors"
                 >
-                  GPT Image Playground
+                  🎨AGI Image
                 </a>
               )}
               {/* 透明伪元素把点击区域扩大到 32px 以上，外观不变 */}
@@ -312,7 +312,7 @@ export default function Header() {
                 {...clientTooltip.handlers}
               >
                 <a
-                  href={`${RELEASES_PAGE_URL}/latest`}
+                  href="#"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => dismissAllTooltips()}
