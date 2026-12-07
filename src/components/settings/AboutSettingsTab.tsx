@@ -122,47 +122,53 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
 
         > 本站点基于开源项目 [GPT Image Playground](https://github.com/CookSleep/gpt_image_playground) ([MIT](https://github.com/CookSleep/gpt_image_playground/blob/main/LICENSE)) 修改。
       */}
-      <div className="flex items-center gap-4 rounded-2xl border border-transparent bg-fill p-4">
+      <div className="flex items-center gap-4 rounded-2xl border border-transparent bg-black/[0.04] p-4 dark:bg-white/[0.06]">
         <div className="min-w-0 flex-1">
-          <h4 className="text-base font-bold text-fg">
+          <h4 className="text-base font-bold text-gray-800 dark:text-gray-100">
             <a
-              href="https://github.com/CookSleep/gpt_image_playground"
+              href="https://github.com/plaidwork/gpt_image_playground"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded outline-none underline-offset-2 hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-500/40"
             >
-              GPT Image Playground
+              🎨AIGC Image
             </a>
           </h4>
-          <p className="mt-0.5 text-sm text-fg-muted">
+          <p className="mt-0.5 text-[13px] text-gray-500 dark:text-gray-400">
+            基于{' '}
             <a
-              href="https://github.com/CookSleep"
+              href="https://github.com/CookSleep/gpt_image_playground"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded outline-none underline-offset-2 transition-colors hover:text-fg-body hover:underline focus-visible:text-fg-body focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-500/40"
+              className="rounded outline-none underline-offset-2 transition-colors hover:text-gray-700 hover:underline focus-visible:text-gray-700 focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:hover:text-gray-200 dark:focus-visible:text-gray-200"
             >
               @CookSleep
-            </a>
+            </a>{' '}
+            构建，由{' '}
+            <a
+              href="https://github.com/plaidwork/gpt_image_playground"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded outline-none underline-offset-2 font-medium transition-colors hover:text-gray-700 hover:underline focus-visible:text-gray-700 focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:hover:text-gray-200 dark:focus-visible:text-gray-200"
+            >
+              @plaidwork
+            </a>{' '}
+            深度定制
           </p>
-          <p data-selectable-text className="mt-3 text-xs leading-relaxed text-fg-muted">
+          <p data-selectable-text className="mt-3 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
             本项目的成长离不开每一位用户的使用、反馈、贡献与支持，感谢一路有你。
           </p>
         </div>
-        <span className="relative inline-flex shrink-0" {...githubTooltip.handlers}>
-          <a
-            href="https://github.com/CookSleep/gpt_image_playground"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub 仓库"
-            onClick={() => githubTooltip.dismiss()}
-            className="rounded-lg p-1 text-fg-faint outline-none transition-colors hover:text-fg-body focus-visible:text-fg-body focus-visible:ring-2 focus-visible:ring-blue-500/40"
-          >
-            <GithubIcon className="h-6 w-6" />
-          </a>
-          <ViewportTooltip visible={githubTooltip.visible} className="whitespace-nowrap">
-            GitHub 仓库
-          </ViewportTooltip>
-        </span>
+        <a
+          href="https://github.com/plaidwork/gpt_image_playground"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub 仓库"
+          title="GitHub 仓库"
+          className="shrink-0 rounded-lg p-1 text-gray-400 outline-none transition-colors hover:text-gray-700 focus-visible:text-gray-700 focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:text-gray-500 dark:hover:text-gray-200 dark:focus-visible:text-gray-200"
+        >
+          <GithubIcon className="h-6 w-6" />
+        </a>
       </div>
 
       <AboutCard icon={<RefreshIcon className="h-4 w-4" />} title="版本与更新">
@@ -206,13 +212,13 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
             </svg>
           )}
           title="反馈问题"
-          href="https://github.com/CookSleep/gpt_image_playground/issues"
+          href="https://support.qq.com/products/595588"
           right={EXTERNAL}
         />
         <AboutRow
           icon={<HeartIcon className="h-4 w-4" />}
-          title="赞助作者"
-          href="https://www.ifdian.net/a/cooksleep"
+          title="赞助开发"
+          href="https://ifdian.net/a/labtime"
           right={EXTERNAL}
         />
       </AboutCard>
