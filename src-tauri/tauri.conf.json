@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "GPT Image Playground",
+  "productName": "AGI Image",
   "version": "../package.json",
   "identifier": "com.cooksleep.gpt-image-playground",
   "build": {
@@ -14,7 +14,7 @@
       {
         "label": "main",
         "create": false,
-        "title": "GPT Image Playground",
+        "title": "AGI Image",
         "width": 1280,
         "height": 820,
         "minWidth": 800,
