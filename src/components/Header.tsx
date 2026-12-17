@@ -199,22 +199,22 @@ export default function Header() {
                 <>
                   <span className="min-w-0 truncate text-[17px] font-bold tracking-tight text-fg sm:hidden">{favoriteCollectionTitle}</span>
                   <a
-                    href="https://github.com/CookSleep/gpt_image_playground"
+                    href="#"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hidden text-lg font-bold tracking-tight text-fg transition-colors hover:text-fg-secondary sm:inline"
                   >
-                    {t('common.appName')}
+                    🎨AGI Image
                   </a>
                 </>
               ) : (
                 <a
-                  href="https://github.com/CookSleep/gpt_image_playground"
+                  href="#"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[17px] sm:text-lg font-bold tracking-tight text-fg hover:text-fg-secondary transition-colors"
                 >
-                  {t('common.appName')}
+                  🎨AGI Image
                 </a>
               )}
               {/* 透明伪元素把点击区域扩大到 32px 以上，外观不变 */}
@@ -295,6 +295,53 @@ export default function Header() {
             </button>
           </div>
           <div className="flex items-center gap-1 shrink-0">
+            {[
+              {
+                title: '提示词图库',
+                href: 'https://prompt.doingfb.com',
+                icon: 'https://prompt.doingfb.com/icons/Favicon.png',
+              },
+              {
+                title: 'AI绘图提示词大全',
+                href: 'https://ai.codefather.cn/painting',
+                icon: 'https://favicon.im/ai.codefather.cn',
+              },
+              {
+                title: 'AI提示语案例合集',
+                href: 'https://goodcase.ai',
+                icon: 'https://favicon.im/goodcase.ai',
+              },
+              {
+                title: '图像优化',
+                href: 'https://zh.recompressor.com',
+                icon: 'https://favicon.im/zh.recompressor.com',
+              },
+              {
+                title: 'AI图片溯源',
+                href: 'https://aigctrace.com',
+                icon: 'https://aigctrace.com/apple-touch-icon.png',
+              },
+              {
+                title: '移除AI水印',
+                href: 'https://raiw.cc/zh/',
+                icon: 'https://favicon.im/raiw.cc',
+              },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={item.title}
+                className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-900 transition-colors flex items-center justify-center shrink-0"
+              >
+                <img
+                  src={item.icon}
+                  alt={item.title}
+                  className="w-5 h-5 rounded-sm object-contain"
+                />
+              </a>
+            ))}
             {/* 有对应平台客户端下载入口时优先展示客户端，其余网页环境再显示 PWA 安装入口 */}
             {!isTauri && !isPwaInstalled && !SHOW_CLIENT_DOWNLOAD && (
               <TooltipButton
@@ -315,7 +362,7 @@ export default function Header() {
                 {...clientTooltip.handlers}
               >
                 <a
-                  href={`${RELEASES_PAGE_URL}/latest`}
+                  href="#"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => dismissAllTooltips()}
