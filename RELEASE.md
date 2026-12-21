@@ -1,29 +1,27 @@
-## v0.10.3（2026-12-17）
+## v0.10.6（2026-12-21）
 
-### 新增
+### 变更
 
-- Seedream 5.5 放开总像素上限至 8,294,400（1:1 最高 2880×2880，16:9 最高 3840×2160），并在尺寸选择中新增 4K 快捷档位；选择具体比例时按对应像素宽高发送，自动比例模式下因上游接口不支持 4K 档位而置灰提示，切回自动比例时自动回退至 2K。
-- 「sub2api（异步）」新增支持 Grok 图像模型（如 Grok Imagine Image 2.0），文生图与参考图编辑均通过异步 JSON 接口提交，支持比例、分辨率与质量参数，默认以 JPEG 输出，并在开启本地透明背景时自动读取原图后输出 PNG。
-- 网页版新增 `/en/` 英文静态入口，并补全中英文页面的 SEO 元数据、社交分享预览图、`robots.txt` 与站点地图；语言设为自动时，访问 `/en/` 默认以英文界面加载。
+- 提取公共的截断文本气泡组件并复用到设置中的 Skill 路径等位置，文本未截断时不再弹出多余气泡。
 
 ### 修复
 
-- 修复触屏设备上轻点尺寸弹窗中的禁用按钮时，提示气泡容易立即消失且关闭后状态未重置的问题。
-- 修复 Seedream 模式下通过 CLI 仅修改 `aspect_ratio` 时未同步更新已保存 `size` 的问题。
-- 修复获取模型列表时未按当前环境代理状态与供应商代理能力统一判断，导致部分配置下误走或绕过 `/api-proxy/` 代理的问题。
+- 修复手机横屏或矮屏视口下编辑历史树被预览区挤出可视区域的问题，现在可纵向滚动完整查看与切换历史节点。
+- 修复极窄屏幕下编辑历史预览底部模型名被压缩至不可见、参考图胶囊与详情按钮重叠的问题。
+- 修复截断文本气泡展开后再次点击未能收起，以及打开编辑历史弹窗时底层详情气泡可能残留的问题。
+- 修复长文本气泡在上下空间均不足时容易超出视口底部的问题，改为优先向空间更大的一侧展开并保持在视口范围内。
 
 ---
 
-## v0.10.3 (2026-12-17)
+## v0.10.6 (2026-12-21)
 
-### Added
+### Changed
 
-- Raised the Seedream 5.5 total pixel limit to 8,294,400 (up to 2880×2880 at 1:1 and 3840×2160 at 16:9) and added a 4K resolution tier in the size picker; selecting a specific aspect ratio sends the computed pixel dimensions, while auto aspect ratio disables 4K with a tooltip and falls back to 2K when switching back.
-- Added Grok image model support (such as Grok Imagine Image 2.0) to “sub2api (async)”, submitting both generation and reference-image edits via async JSON requests with aspect ratio, resolution, and quality parameters, outputting JPEG by default and decoding the source image before saving PNG when local transparent background is enabled.
-- Added a dedicated `/en/` English web entry point along with bilingual SEO metadata, social preview images, `robots.txt`, and a sitemap; when language is set to auto, visiting `/en/` loads the interface in English by default.
+- Extracted a shared truncated-text tooltip component and reused it for the Skill path in Settings so tooltips only appear when text is actually truncated.
 
 ### Fixed
 
-- Fixed an issue on touch devices where tapping a disabled button in the size picker could dismiss its tooltip immediately or fail to reset tooltip state after closing.
-- Fixed an issue where updating only `aspect_ratio` for Seedream via the CLI did not sync the saved `size` parameter.
-- Fixed an issue where fetching model lists did not consistently respect environment proxy availability, locked proxy settings, or provider proxy support, which could misroute or bypass `/api-proxy/`.
+- Fixed an issue where the edit history tree could be pushed out of view on mobile landscape or short viewports by enabling vertical scrolling to browse and switch nodes.
+- Fixed an issue on narrow mobile screens where the model name in the edit history preview footer collapsed and the reference badge overlapped the details button.
+- Fixed tooltips staying open when tapping truncated text again or lingering above the edit history modal when opened from task details.
+- Fixed long-text tooltips overflowing past the bottom of the viewport by preferring the side with more space and clamping the vertical position within viewport bounds.
